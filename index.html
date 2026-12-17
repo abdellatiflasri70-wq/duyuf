@@ -147,17 +147,12 @@
     font-size: 14px; text-decoration: underline; text-underline-offset: 3px;
   }
   .who-title { margin: 4px 4px 4px; font-size: 20px; }
-  .who-filter { margin-bottom: 12px; }
-  .who-list { display: grid; gap: 8px; }
-  .who-item {
-    display: flex; align-items: center; justify-content: space-between;
-    width: 100%; min-height: 54px; padding: 0 16px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    color: var(--ink); font-size: 17px; font-weight: 500; text-align: right;
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
   }
-  .who-item:active, .who-item:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .who-item svg { color: var(--muted); flex: none; }
-  .who-empty { color: var(--muted); text-align: center; }
+  .card .field { margin-bottom: 14px; }
+  .btn.wide { width: 100%; }
 
   .center { text-align: center; padding: 40px 8px; }
   .center h2 { margin: 0 0 6px; font-size: 22px; }
@@ -206,10 +201,15 @@
 
   <section id="view-who" class="view" hidden>
     <h2 class="who-title">من أنت؟</h2>
-    <p class="intro">اختر اسمك من لائحة أعضاء اللجنة، ثم أضف اقتراحاتك.</p>
-    <input type="search" id="who-filter" class="who-filter" placeholder="ابحث عن اسمك" autocomplete="off" hidden>
-    <div id="who-list" class="who-list" role="list"></div>
-    <p class="who-empty" id="who-empty" hidden>لا يوجد اسم مطابق.</p>
+    <p class="intro">اكتب اسمك الكامل، ثم أضف اقتراحاتك.</p>
+    <div class="card">
+      <div class="field">
+        <label for="who-name">اسمك الكامل</label>
+        <input id="who-name" type="text" autocomplete="name" enterkeyhint="go" maxlength="120" aria-describedby="who-err">
+        <small class="err" id="who-err"></small>
+      </div>
+      <button type="button" class="btn primary wide" id="who-next">متابعة</button>
+    </div>
   </section>
 
   <section id="view-form" class="view" hidden>
@@ -289,14 +289,12 @@
 
   const configured = /^https:\/\/script\.google\.com\/.*\/exec$/.test(CONFIG.API_URL.trim());
   const supportsContacts = 'contacts' in navigator && 'ContactsManager' in window;
-  const MEMBER_KEY = 'guest-member';
-  const DEMO_MEMBERS = ['أحمد', 'فاطمة', 'يوسف'];
+  const NAME_KEY = 'guest-proposer';
 
   const $ = id => document.getElementById(id);
   const guestsBox = $('guests');
   let demo = false;
-  let members = [];
-  let memberName = '';
+  let proposer = '';
   let seq = 0;
   let sending = false;
 
@@ -357,7 +355,7 @@
   function show(view) {
     ['loading', 'message', 'who', 'form', 'done'].forEach(v => { $('view-' + v).hidden = v !== view; });
     $('bar').hidden = view !== 'form';
-    $('hello-line').hidden = !(memberName && (view === 'form' || view === 'done'));
+    $('hello-line').hidden = !(proposer && (view === 'form' || view === 'done'));
   }
 
   function showMessage(title, text, actions) {
@@ -377,32 +375,27 @@
   }
 
   /* ---------- «من أنت؟» ---------- */
-  const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
-
-  function showWho() {
-    memberName = '';
-    const list = $('who-list');
-    list.innerHTML = '';
-    members.forEach(name => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'who-item';
-      b.setAttribute('role', 'listitem');
-      b.dataset.name = name;
-      b.innerHTML = '<span></span>' + ARROW;
-      b.firstChild.textContent = name;
-      list.appendChild(b);
-    });
-    const filter = $('who-filter');
-    filter.value = '';
-    filter.hidden = members.length <= 8;
-    $('who-empty').hidden = true;
+  function showWho(prefill) {
+    proposer = '';
+    const field = $('who-name');
+    field.value = prefill || '';
+    field.removeAttribute('aria-invalid');
+    $('who-err').textContent = '';
     show('who');
     window.scrollTo({ top: 0 });
+    field.focus({ preventScroll: true });
   }
 
-  function chooseMember(name) {
-    store(MEMBER_KEY, demo ? null : name);
+  function submitWho() {
+    const field = $('who-name');
+    const name = field.value.replace(/\s+/g, ' ').trim();
+    if (name.length < 2) {
+      $('who-err').textContent = 'اكتب اسمك الكامل';
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      return;
+    }
+    if (!demo) store(NAME_KEY, name);
     startForm(name);
   }
 
@@ -545,9 +538,9 @@
   }
 
   /* ---------- المسودة (تحفظ ما كُتب إن أُغلقت الصفحة) ---------- */
-  const draftKey = () => 'guest-draft:' + (demo ? 'demo:' : '') + memberName;
+  const draftKey = () => 'guest-draft:' + (demo ? 'demo:' : '') + proposer;
   function saveDraft() {
-    if (!memberName) return;
+    if (!proposer) return;
     const data = rows().filter(r => !isEmpty(r)).map(r => ({
       name: val(r, 'name'), phone: val(r, 'phone'), hay: val(r, 'hay'), source: r.dataset.source
     }));
@@ -627,7 +620,7 @@
         const res = await fetch(CONFIG.API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ member: memberName, guests: v.guests })
+          body: JSON.stringify({ proposer: proposer, guests: v.guests })
         });
         data = await res.json();
       }
@@ -646,11 +639,9 @@
 
   function handleError(data, filled) {
     switch (data.error) {
-      case 'invalid_member':
-        store(MEMBER_KEY, null);
-        members = members.filter(n => n !== memberName);
-        showWho();
-        toast('اسمك لم يعد في لائحة الأعضاء. اختر اسمك من جديد أو تواصل مع المنسق.');
+      case 'invalid_proposer':
+        saveDraft();
+        showWho(proposer);
         break;
       case 'invalid_guest': {
         const r = filled[data.index];
@@ -672,7 +663,7 @@
   }
 
   function showDone(saved, duplicates) {
-    $('done-title').textContent = 'شكرا ' + memberName;
+    $('done-title').textContent = 'شكرا ' + proposer;
     $('done-text').textContent = 'تم تسجيل ' + count(saved, true) + '.' + (demo ? ' (عرض تجريبي: لم يُرسل شيء)' : '');
     $('done-dup').textContent = duplicates === 1
       ? 'أحد هذه الأسماء مقترح من قبل، ولا حاجة لفعل شيء.'
@@ -685,9 +676,9 @@
 
   /* ---------- البداية ---------- */
   function startForm(name) {
-    memberName = name;
+    proposer = name;
     $('hello').textContent = 'مرحبا ' + name;
-    $('change-member').textContent = 'لست ' + name + '؟';
+    $('change-member').textContent = 'تغيير الاسم';
     $('pick-many').hidden = !supportsContacts;
     guestsBox.innerHTML = '';
     const draft = loadDraft();
@@ -707,22 +698,17 @@
     $('event').hidden = !title;
   }
 
-  function enter(list, eventTitle) {
-    members = list;
+  function enter(eventTitle) {
     setEvent(eventTitle);
-    if (!members.length) {
-      showMessage('لائحة الأعضاء فارغة', 'لم تُضف أسماء أعضاء اللجنة بعد. تواصل مع المنسق.');
-      return;
-    }
-    const saved = demo ? null : read(MEMBER_KEY);
-    if (saved && members.indexOf(saved) !== -1) startForm(saved);
-    else showWho();
+    const saved = demo ? null : read(NAME_KEY);
+    if (saved) startForm(saved);
+    else showWho('');
   }
 
   function startDemo() {
     demo = true;
     $('demo-banner').hidden = false;
-    enter(DEMO_MEMBERS, 'فعالية تجريبية');
+    enter('فعالية تجريبية');
   }
 
   async function init() {
@@ -739,33 +725,26 @@
       const res = await fetch(CONFIG.API_URL + '?action=init', { cache: 'no-store' });
       const data = await res.json();
       if (!data.ok) throw new Error('init');
-      enter(Array.isArray(data.members) ? data.members : [], data.event);
+      enter(data.event);
     } catch (e) {
       showMessage('تعذر الاتصال', 'تحقق من الاتصال بالإنترنت ثم أعد المحاولة.', [{ label: 'إعادة المحاولة', onClick: init }]);
     }
   }
 
   /* ---------- الأحداث ---------- */
-  $('who-list').addEventListener('click', e => {
-    const item = e.target.closest('.who-item');
-    if (item) chooseMember(item.dataset.name);
+  $('who-next').addEventListener('click', submitWho);
+  $('who-name').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); submitWho(); }
   });
-
-  $('who-filter').addEventListener('input', e => {
-    const q = e.target.value.trim();
-    let visible = 0;
-    $('who-list').querySelectorAll('.who-item').forEach(b => {
-      const match = !q || b.dataset.name.indexOf(q) !== -1;
-      b.hidden = !match;
-      if (match) visible++;
-    });
-    $('who-empty').hidden = visible > 0;
+  $('who-name').addEventListener('input', () => {
+    $('who-err').textContent = '';
+    $('who-name').removeAttribute('aria-invalid');
   });
 
   $('change-member').addEventListener('click', () => {
     saveDraft();
-    store(MEMBER_KEY, null);
-    showWho();
+    store(NAME_KEY, null);
+    showWho(proposer);
   });
 
   guestsBox.addEventListener('click', e => {
