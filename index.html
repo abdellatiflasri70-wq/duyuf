@@ -4,22 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f5f4f0">
-<title>اقتراح ضيوف</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.1/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.1/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.1/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.1/700.css">
+<meta name="theme-color" content="#0b2a5b">
+<title>اقتراح ضيوف · شبيبة العدالة والتنمية - محلية أورير</title>
+<link rel="icon" href="251741894_250057553828155_2721787357874249730_n.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.3.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.3.1/900.css">
 <style>
   :root {
-    --bg: #f5f4f0;
+    /* هوية الشبيبة: ألوان الملصق والشعار */
+    --navy: #0b2a5b;
+    --blue: #1f6bff;
+    --sky: #9fc2ff;
+    --yellow: #ffc500;
+    --red: #ff5a5a;
+    --green: #33a307;
+    --bg: #f3f7fd;
     --card: #ffffff;
-    --ink: #1d1d1b;
-    --muted: #6b6a65;
-    --line: #e1dfd8;
-    --accent: #0f6b5c;
-    --accent-soft: #e6f2ef;
-    --danger: #b3261e;
+    --ink: #0e1b33;
+    --muted: #55627d;
+    --line: #d9e2ef;
+    --accent: #0b2a5b;
+    --accent-soft: #e4edfb;
+    --danger: #c8102e;
     --radius: 14px;
   }
   * { box-sizing: border-box; }
@@ -29,7 +37,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
     font-size: 16px;
     line-height: 1.6;
   }
@@ -38,12 +46,54 @@
   .wrap {
     max-width: 560px;
     margin: 0 auto;
-    padding: 20px 16px calc(120px + env(safe-area-inset-bottom));
+    padding: 0 16px calc(190px + env(safe-area-inset-bottom));
   }
-  .top { padding: 8px 4px 16px; }
-  .eyebrow { margin: 0 0 2px; color: var(--accent); font-weight: 600; font-size: 14px; }
-  h1 { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 700; }
-  .hello { margin: 4px 0 0; color: var(--muted); }
+
+  /* رأس الصفحة: جزء من ملصق النشاط */
+  .hero {
+    background: radial-gradient(120% 90% at 50% 0%, #17448e 0%, var(--navy) 62%);
+    color: #fff;
+    border-radius: 0 0 24px 24px;
+    padding: 18px 16px 18px;
+  }
+  .hero-inner { max-width: 560px; margin: 0 auto; }
+  .org { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .logo-disc {
+    --d: 58px;
+    flex: none; width: var(--d); height: var(--d); border-radius: 50%;
+    border: 3px solid var(--sky);
+    background:
+      linear-gradient(#fff, #fff) 0 calc(var(--d) * .948) / 100% calc(var(--d) * .06) no-repeat,
+      #fff url('251741894_250057553828155_2721787357874249730_n.jpg') calc(var(--d) * -.262) calc(var(--d) * -.033) / calc(var(--d) * 1.481) auto no-repeat;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  }
+  .org-name { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.4; }
+  .org-name span { display: block; color: var(--sky); font-weight: 600; font-size: 14px; }
+  .pill {
+    display: inline-block; margin: 0 0 8px; padding: 3px 14px; border-radius: 999px;
+    background: var(--yellow); color: var(--navy); font-weight: 700; font-size: 14px;
+  }
+  .ev-title { margin: 0 0 14px; font-weight: 900; font-size: 28px; line-height: 1.3; }
+  .ev-title .lead { color: var(--yellow); }
+  .ev-title .line2 { display: block; color: var(--red); font-size: 23px; }
+  .ev-meta {
+    margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    background: #fff; color: var(--navy); border-radius: 16px; padding: 10px 4px;
+  }
+  .ev-meta > div { text-align: center; padding: 0 6px; }
+  .ev-meta > div + div { border-inline-start: 1px solid var(--line); }
+  .ev-meta dt { font-size: 12px; color: var(--muted); }
+  .ev-meta dd { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.35; }
+  .hero.compact { padding: 12px 16px; border-radius: 0 0 18px 18px; }
+  .hero.compact .org { margin-bottom: 6px; }
+  .hero.compact .logo-disc { --d: 36px; border-width: 2px; }
+  .hero.compact .pill, .hero.compact .ev-meta { display: none; }
+  .hero.compact .ev-title { font-size: 16px; margin: 0; }
+  .hero.compact .ev-title .line2 { display: inline; font-size: inherit; }
+
+  .page-head { padding: 18px 4px 10px; }
+  .page-title { margin: 0; font-size: 22px; font-weight: 900; color: var(--navy); }
+  .hello { margin: 2px 0 0; color: var(--muted); }
   .intro { margin: 0 4px 16px; color: var(--muted); font-size: 15px; }
 
   .banner {
@@ -81,7 +131,7 @@
     transition: border-color .15s, box-shadow .15s;
   }
   input::placeholder { color: #a9a79f; }
-  input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px #d6e4ff; }
   input[dir="ltr"] { text-align: right; }
   input[aria-invalid="true"] { border-color: var(--danger); }
   input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px #fdecea; }
@@ -114,27 +164,23 @@
   .btn:disabled { opacity: .5; cursor: default; }
   .btn.primary { background: var(--accent); color: #fff; }
   .btn.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
-  .btn.ghost {
-    width: 100%; margin-bottom: 14px; background: transparent;
-    border: 1.5px dashed var(--accent); color: var(--accent); font-size: 15px;
-  }
 
   .bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    background: rgba(245, 244, 240, .94);
+    background: rgba(243, 247, 253, .94);
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     border-top: 1px solid var(--line);
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   }
-  .bar-inner { max-width: 560px; margin: 0 auto; display: flex; gap: 10px; }
-  .bar .secondary { flex: 1; }
-  .bar .primary { flex: 1.15; }
+  .bar-inner { max-width: 560px; margin: 0 auto; display: grid; gap: 8px; }
+  .bar-row { display: flex; gap: 8px; }
+  .bar-row .btn { flex: 1; height: 48px; font-size: 15px; padding: 0 10px; }
 
   .toast {
     position: fixed; left: 50%; z-index: 20;
-    bottom: calc(92px + env(safe-area-inset-bottom));
+    bottom: calc(150px + env(safe-area-inset-bottom));
     transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
-    background: #1d1d1b; color: #fff; border-radius: 10px;
+    background: var(--navy); color: #fff; border-radius: 10px;
     padding: 10px 16px; font-size: 14px; text-align: center;
     width: max-content; max-width: calc(100% - 32px);
     transition: opacity .2s, transform .2s;
@@ -146,16 +192,28 @@
     background: none; border: 0; padding: 0; color: var(--accent);
     font-size: 14px; text-decoration: underline; text-underline-offset: 3px;
   }
-  .who-title { margin: 4px 4px 4px; font-size: 20px; }
+  .who-title { margin: 0 4px 2px; font-size: 18px; color: var(--navy); }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 14px; box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
   }
   .card .field { margin-bottom: 14px; }
+  .hint { display: block; color: var(--muted); font-size: 13px; margin-top: 5px; }
+
+  /* كيف تقترح؟ */
+  .howto {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 14px;
+  }
+  .howto summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+  .howto ol { margin: 8px 0 2px; padding-inline-start: 22px; }
+  .howto li { margin-bottom: 6px; font-size: 15px; }
+  .howto b { color: var(--navy); }
+  .howto-note { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
   .btn.wide { width: 100%; }
 
   .center { text-align: center; padding: 40px 8px; }
-  .center h2 { margin: 0 0 6px; font-size: 22px; }
+  .center h2 { margin: 0 0 6px; font-size: 22px; color: var(--navy); }
   .center p { margin: 0 0 8px; color: var(--muted); }
   .center .btn { margin-top: 16px; min-width: 220px; }
   .spinner {
@@ -166,25 +224,70 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .done-mark {
     width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%;
-    background: var(--accent-soft); color: var(--accent);
+    background: #e6f5df; color: var(--green);
     display: grid; place-items: center;
   }
+  /* نافذة المراجعة قبل الإرسال */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 30;
+    background: rgba(11, 42, 91, .5);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .sheet {
+    width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: var(--card); border-radius: 18px 18px 0 0;
+    padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+    animation: rise .22s ease-out;
+  }
+  @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+  .sheet h2 { margin: 0 0 6px; font-size: 20px; }
+  .sheet-text { margin: 0 0 14px; color: var(--muted); }
+  .review-list {
+    margin: 0 0 16px; padding: 10px 14px; padding-inline-start: 34px;
+    background: var(--bg); border-radius: 12px;
+  }
+  .review-list li { font-size: 17px; font-weight: 500; padding: 3px 0; }
+  .sheet-actions { display: grid; gap: 8px; }
+  .choices { display: grid; gap: 10px; margin-bottom: 10px; }
+  .choice {
+    min-height: 58px; padding: 0 16px; text-align: right;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: #fff; color: var(--ink); font-size: 16px; font-weight: 600;
+  }
+  .choice:hover, .choice:active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .sheet .link { display: block; margin: 6px auto 0; }
+
   @media (prefers-reduced-motion: reduce) {
-    .guest, .toast { animation: none; transition: none; }
+    .guest, .toast, .sheet { animation: none; transition: none; }
   }
 </style>
 </head>
 <body>
 
+<header class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="org">
+      <span class="logo-disc" role="img" aria-label="شعار شبيبة العدالة والتنمية"></span>
+      <p class="org-name">شبيبة العدالة والتنمية<span>محلية أورير</span></p>
+    </div>
+    <p class="pill" id="ev-kind" hidden></p>
+    <h1 class="ev-title" id="ev-title" hidden></h1>
+    <dl class="ev-meta" id="ev-meta" hidden>
+      <div><dt>التاريخ</dt><dd id="ev-date"></dd></div>
+      <div><dt>الساعة</dt><dd id="ev-time"></dd></div>
+      <div><dt>المكان</dt><dd id="ev-place"></dd></div>
+    </dl>
+  </div>
+</header>
+
 <main class="wrap">
-  <header class="top">
-    <p class="eyebrow" id="event" hidden></p>
-    <h1>اقتراح ضيوف</h1>
+  <div class="page-head">
+    <h2 class="page-title">اقتراح ضيوف</h2>
     <p class="hello" id="hello-line" hidden>
       <span id="hello"></span>
       <button type="button" class="link" id="change-member"></button>
     </p>
-  </header>
+  </div>
 
   <div class="banner" id="demo-banner" hidden>عرض تجريبي: لن يُرسل أي شيء.</div>
 
@@ -201,23 +304,34 @@
 
   <section id="view-who" class="view" hidden>
     <h2 class="who-title">من أنت؟</h2>
-    <p class="intro">اكتب اسمك الكامل، ثم أضف اقتراحاتك.</p>
+    <p class="intro">اكتب اسمك الكامل ورقم الواتساب الخاص بك، ثم أضف اقتراحاتك.</p>
     <div class="card">
       <div class="field">
         <label for="who-name">اسمك الكامل</label>
-        <input id="who-name" type="text" autocomplete="name" enterkeyhint="go" maxlength="120" aria-describedby="who-err">
+        <input id="who-name" type="text" autocomplete="name" enterkeyhint="next" maxlength="120" aria-describedby="who-err">
         <small class="err" id="who-err"></small>
+      </div>
+      <div class="field">
+        <label for="who-wa">رقم الواتساب الخاص بك</label>
+        <input id="who-wa" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" enterkeyhint="go" maxlength="25" placeholder="06XXXXXXXX" aria-describedby="who-wa-hint who-wa-err">
+        <small class="hint" id="who-wa-hint">نتواصل معك عليه بشأن الدعوات.</small>
+        <small class="err" id="who-wa-err"></small>
       </div>
       <button type="button" class="btn primary wide" id="who-next">متابعة</button>
     </div>
   </section>
 
   <section id="view-form" class="view" hidden>
-    <p class="intro">اكتب اسم كل شخص تقترح دعوته ورقم هاتفه. أضف ما تشاء من الأسماء، ثم اضغط «إرسال».</p>
-    <button type="button" class="btn ghost" id="pick-many" hidden>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      اختيار عدة أسماء من جهات الاتصال
-    </button>
+    <details class="howto" id="howto" open>
+      <summary>كيف تقترح؟</summary>
+      <ol>
+        <li class="only-contacts">اضغط <b>«من جهات الاتصال»</b> أسفل الشاشة، وحدّد في هاتفك كل من تريد اقتراحهم دفعة واحدة. يُضاف كل واحد منهم في بطاقة باسمه ورقمه.</li>
+        <li><span class="only-contacts">أو </span>اضغط <b>«إضافة يدوية»</b> واكتب الاسم الكامل ورقم الواتساب.</li>
+        <li>راجع كل اسم كما سيُكتب على الدعوة، وأضف الحي الذي يسكن فيه كل ضيف.</li>
+        <li>اضغط <b>«إرسال»</b>، ثم أكّد الأسماء واختر من يرسل الدعوة.</li>
+      </ol>
+      <p class="howto-note" id="howto-nocontacts" hidden>الاختيار من جهات الاتصال يعمل في متصفح Chrome على هواتف أندرويد. على هذا الجهاز اكتب الأسماء يدويا.</p>
+    </details>
     <div id="guests"></div>
   </section>
 
@@ -227,20 +341,49 @@
     </div>
     <h2 id="done-title"></h2>
     <p id="done-text"></p>
-    <p id="done-dup"></p>
+    <p id="done-sender"></p>
     <button type="button" class="btn primary" id="again">اقتراح أسماء أخرى</button>
   </section>
 </main>
 
 <footer class="bar" id="bar" hidden>
   <div class="bar-inner">
-    <button type="button" class="btn secondary" id="add">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      إضافة مقترح جديد
-    </button>
+    <div class="bar-row">
+      <button type="button" class="btn secondary" id="pick-many" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        من جهات الاتصال
+      </button>
+      <button type="button" class="btn secondary" id="add">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        إضافة يدوية
+      </button>
+    </div>
     <button type="button" class="btn primary" id="send">إرسال</button>
   </div>
 </footer>
+
+<div class="sheet-backdrop" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="تأكد من الأسماء">
+    <div id="step-review">
+      <h2 id="review-title">تأكد من الأسماء</h2>
+      <p class="sheet-text">تأكد من صحة كتابة الأسماء، لأنها ستُكتب على الدعوات كما كتبتها.</p>
+      <ol class="review-list" id="review-list"></ol>
+      <div class="sheet-actions">
+        <button type="button" class="btn primary" id="review-ok">الأسماء صحيحة</button>
+        <button type="button" class="btn secondary" id="review-back">رجوع للتعديل</button>
+      </div>
+    </div>
+    <div id="step-sender" hidden>
+      <h2>من يرسل الدعوة؟</h2>
+      <p class="sheet-text">بعد أن تكون الدعوات جاهزة، هل تفضّل إرسال الدعوة بنفسك لمن اقترحتهم، أم تفضّل أن تقوم الشبيبة بذلك؟</p>
+      <div class="choices">
+        <button type="button" class="choice" data-sender="self">أرسلها بنفسي</button>
+        <button type="button" class="choice" data-sender="organizers">تقوم الشبيبة بذلك</button>
+      </div>
+      <button type="button" class="link" id="sender-back">رجوع</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -259,7 +402,7 @@
       <small class="err" data-err="name"></small>
     </div>
     <div class="field">
-      <label data-for="phone">رقم الهاتف</label>
+      <label data-for="phone">رقم الواتساب</label>
       <div class="phone-row">
         <input data-k="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="off" enterkeyhint="next" maxlength="25" placeholder="06XXXXXXXX">
         <button type="button" class="pick" hidden>
@@ -290,11 +433,13 @@
   const configured = /^https:\/\/script\.google\.com\/.*\/exec$/.test(CONFIG.API_URL.trim());
   const supportsContacts = 'contacts' in navigator && 'ContactsManager' in window;
   const NAME_KEY = 'guest-proposer';
+  const WA_KEY = 'guest-proposer-wa';
 
   const $ = id => document.getElementById(id);
   const guestsBox = $('guests');
   let demo = false;
   let proposer = '';
+  let proposerWa = '';
   let seq = 0;
   let sending = false;
 
@@ -356,6 +501,7 @@
     ['loading', 'message', 'who', 'form', 'done'].forEach(v => { $('view-' + v).hidden = v !== view; });
     $('bar').hidden = view !== 'form';
     $('hello-line').hidden = !(proposer && (view === 'form' || view === 'done'));
+    $('hero').classList.toggle('compact', view === 'form' || view === 'done');
   }
 
   function showMessage(title, text, actions) {
@@ -375,28 +521,42 @@
   }
 
   /* ---------- «من أنت؟» ---------- */
-  function showWho(prefill) {
+  function showWho(prefillName, prefillWa) {
     proposer = '';
-    const field = $('who-name');
-    field.value = prefill || '';
-    field.removeAttribute('aria-invalid');
+    $('who-name').value = prefillName || '';
+    $('who-wa').value = prefillWa || '';
+    ['who-name', 'who-wa'].forEach(id => $(id).removeAttribute('aria-invalid'));
     $('who-err').textContent = '';
+    $('who-wa-err').textContent = '';
     show('who');
     window.scrollTo({ top: 0 });
-    field.focus({ preventScroll: true });
+    $(prefillName ? 'who-wa' : 'who-name').focus({ preventScroll: true });
   }
 
   function submitWho() {
-    const field = $('who-name');
-    const name = field.value.replace(/\s+/g, ' ').trim();
+    const nameField = $('who-name');
+    const waField = $('who-wa');
+    const name = nameField.value.replace(/\s+/g, ' ').trim();
+    const wa = normalizePhone(waField.value);
+    let bad = null;
     if (name.length < 2) {
       $('who-err').textContent = 'اكتب اسمك الكامل';
-      field.setAttribute('aria-invalid', 'true');
-      field.focus();
-      return;
+      nameField.setAttribute('aria-invalid', 'true');
+      bad = bad || nameField;
     }
-    if (!demo) store(NAME_KEY, name);
-    startForm(name);
+    if (!waField.value.trim()) {
+      $('who-wa-err').textContent = 'اكتب رقم الواتساب الخاص بك';
+      waField.setAttribute('aria-invalid', 'true');
+      bad = bad || waField;
+    } else if (!isValidPhone(wa)) {
+      $('who-wa-err').textContent = 'الرقم ناقص أو غير صحيح';
+      waField.setAttribute('aria-invalid', 'true');
+      bad = bad || waField;
+    }
+    if (bad) { bad.focus(); return; }
+    waField.value = wa;
+    if (!demo) { store(NAME_KEY, name); store(WA_KEY, wa); }
+    startForm(name, wa);
   }
 
   /* ---------- الصفوف ---------- */
@@ -577,7 +737,7 @@
         firstBad = firstBad || input(r, 'name');
       }
       if (!rawPhone) {
-        setError(r, 'phone', 'اكتب رقم الهاتف');
+        setError(r, 'phone', 'اكتب رقم الواتساب');
         firstBad = firstBad || input(r, 'phone');
       } else if (!isValidPhone(phone)) {
         setError(r, 'phone', 'الرقم ناقص أو غير صحيح');
@@ -606,27 +766,58 @@
     else refresh();
   }
 
-  async function send() {
+  /* ---------- المراجعة ثم سؤال الإرسال ---------- */
+  let pending = null;
+
+  function openSheet(step) {
+    $('sheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('step-review').hidden = step !== 'review';
+    $('step-sender').hidden = step !== 'sender';
+    $('sheet').querySelector('[role="dialog"]').setAttribute('aria-label', step === 'review' ? 'تأكد من الأسماء' : 'من يرسل الدعوة؟');
+    const first = $('step-' + step).querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function closeSheet() {
+    $('sheet').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function send() {
     if (sending) return;
     const v = validate();
     if (!v) return;
+    pending = v;
+    const list = $('review-list');
+    list.innerHTML = '';
+    v.guests.forEach(g => {
+      const li = document.createElement('li');
+      li.textContent = g.name;
+      list.appendChild(li);
+    });
+    openSheet('review');
+  }
+
+  async function doSend(v, sender) {
+    if (sending) return;
     setSending(true);
     try {
       let data;
       if (demo) {
         await sleep(700);
-        data = { ok: true, saved: v.guests.length, duplicates: 0 };
+        data = { ok: true, saved: v.guests.length };
       } else {
         const res = await fetch(CONFIG.API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ proposer: proposer, guests: v.guests })
+          body: JSON.stringify({ proposer: proposer, proposerWa: proposerWa, sender: sender, guests: v.guests })
         });
         data = await res.json();
       }
       if (data.ok) {
         store(draftKey(), null);
-        showDone(data.saved, data.duplicates || 0);
+        showDone(data.saved, sender);
       } else {
         handleError(data, v.filled);
       }
@@ -641,7 +832,7 @@
     switch (data.error) {
       case 'invalid_proposer':
         saveDraft();
-        showWho(proposer);
+        showWho(proposer, proposerWa);
         break;
       case 'invalid_guest': {
         const r = filled[data.index];
@@ -662,24 +853,25 @@
     }
   }
 
-  function showDone(saved, duplicates) {
+  function showDone(saved, sender) {
+    $('done-sender').textContent = sender === 'self'
+      ? 'اخترت أن ترسل الدعوات بنفسك.'
+      : 'اخترت أن تتكفل الشبيبة بإرسال الدعوات.';
     $('done-title').textContent = 'شكرا ' + proposer;
     $('done-text').textContent = 'تم تسجيل ' + count(saved, true) + '.' + (demo ? ' (عرض تجريبي: لم يُرسل شيء)' : '');
-    $('done-dup').textContent = duplicates === 1
-      ? 'أحد هذه الأسماء مقترح من قبل، ولا حاجة لفعل شيء.'
-      : duplicates > 1
-        ? duplicates + ' من هذه الأسماء مقترحة من قبل، ولا حاجة لفعل شيء.'
-        : '';
     show('done');
     window.scrollTo({ top: 0 });
   }
 
   /* ---------- البداية ---------- */
-  function startForm(name) {
+  function startForm(name, wa) {
     proposer = name;
+    proposerWa = wa;
     $('hello').textContent = 'مرحبا ' + name;
     $('change-member').textContent = 'تغيير الاسم';
     $('pick-many').hidden = !supportsContacts;
+    document.querySelectorAll('.only-contacts').forEach(el => { el.hidden = !supportsContacts; });
+    $('howto-nocontacts').hidden = supportsContacts;
     guestsBox.innerHTML = '';
     const draft = loadDraft();
     if (draft.length) {
@@ -693,22 +885,68 @@
     window.scrollTo({ top: 0 });
   }
 
-  function setEvent(title) {
-    $('event').textContent = title || '';
-    $('event').hidden = !title;
+  // العنوان على طريقة الملصق: ما قبل «:» بالأصفر، وما بعد أول « و» في سطر ثان بالأحمر
+  function renderTitle(title) {
+    const h = $('ev-title');
+    h.textContent = '';
+    h.hidden = !title;
+    if (!title) return;
+    let lead = '';
+    let rest = title;
+    const colon = title.indexOf(':');
+    if (colon > 0 && colon < 30) {
+      lead = title.slice(0, colon).trim();
+      rest = title.slice(colon + 1).trim();
+    }
+    let line2 = '';
+    const and = rest.indexOf(' و');
+    if (and > 0) {
+      line2 = rest.slice(and + 1);
+      rest = rest.slice(0, and);
+    }
+    if (lead) {
+      const span = document.createElement('span');
+      span.className = 'lead';
+      span.textContent = lead + ' : ';
+      h.appendChild(span);
+    }
+    h.appendChild(document.createTextNode(rest));
+    if (line2) {
+      const span = document.createElement('span');
+      span.className = 'line2';
+      span.textContent = ' ' + line2;
+      h.appendChild(span);
+    }
   }
 
-  function enter(eventTitle) {
-    setEvent(eventTitle);
-    const saved = demo ? null : read(NAME_KEY);
-    if (saved) startForm(saved);
-    else showWho('');
+  function setEvent(info) {
+    info = info || {};
+    const kind = String(info.kind || '').trim();
+    $('ev-kind').textContent = kind;
+    $('ev-kind').hidden = !kind;
+    renderTitle(String(info.event || '').trim());
+    let any = false;
+    [['date', 'ev-date'], ['time', 'ev-time'], ['place', 'ev-place']].forEach(([k, id]) => {
+      const v = String(info[k] || '').trim();
+      $(id).textContent = v;
+      $(id).parentElement.hidden = !v;
+      if (v) any = true;
+    });
+    $('ev-meta').hidden = !any;
+  }
+
+  function enter(info) {
+    setEvent(info);
+    const savedName = demo ? null : read(NAME_KEY);
+    const savedWa = demo ? null : read(WA_KEY);
+    if (savedName && savedWa && isValidPhone(savedWa)) startForm(savedName, savedWa);
+    else showWho(savedName || '', '');
   }
 
   function startDemo() {
     demo = true;
     $('demo-banner').hidden = false;
-    enter('فعالية تجريبية');
+    enter({ event: 'عنوان الفعالية: موضوع النقاش', kind: 'نوع النشاط', date: 'التاريخ', time: 'الساعة', place: 'المكان' });
   }
 
   async function init() {
@@ -725,7 +963,7 @@
       const res = await fetch(CONFIG.API_URL + '?action=init', { cache: 'no-store' });
       const data = await res.json();
       if (!data.ok) throw new Error('init');
-      enter(data.event);
+      enter(data);
     } catch (e) {
       showMessage('تعذر الاتصال', 'تحقق من الاتصال بالإنترنت ثم أعد المحاولة.', [{ label: 'إعادة المحاولة', onClick: init }]);
     }
@@ -734,17 +972,23 @@
   /* ---------- الأحداث ---------- */
   $('who-next').addEventListener('click', submitWho);
   $('who-name').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); $('who-wa').focus(); }
+  });
+  $('who-wa').addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); submitWho(); }
   });
-  $('who-name').addEventListener('input', () => {
-    $('who-err').textContent = '';
-    $('who-name').removeAttribute('aria-invalid');
+  [['who-name', 'who-err'], ['who-wa', 'who-wa-err']].forEach(([id, err]) => {
+    $(id).addEventListener('input', () => {
+      $(err).textContent = '';
+      $(id).removeAttribute('aria-invalid');
+    });
   });
 
   $('change-member').addEventListener('click', () => {
     saveDraft();
     store(NAME_KEY, null);
-    showWho(proposer);
+    store(WA_KEY, null);
+    showWho(proposer, proposerWa);
   });
 
   guestsBox.addEventListener('click', e => {
@@ -811,6 +1055,19 @@
     addRow(null, true);
   });
   $('send').addEventListener('click', send);
+  $('review-ok').addEventListener('click', () => openSheet('sender'));
+  $('review-back').addEventListener('click', closeSheet);
+  $('sender-back').addEventListener('click', () => openSheet('review'));
+  $('step-sender').addEventListener('click', e => {
+    const choice = e.target.closest('.choice');
+    if (!choice || !pending) return;
+    closeSheet();
+    doSend(pending, choice.dataset.sender);
+  });
+  $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('sheet').hidden) closeSheet();
+  });
   $('pick-many').addEventListener('click', pickMany);
   $('again').addEventListener('click', () => {
     guestsBox.innerHTML = '';
