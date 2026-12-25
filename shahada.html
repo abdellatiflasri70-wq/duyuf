@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b2a5b">
+<title>طلب شهادة الحضور · شبيبة العدالة والتنمية - محلية أورير</title>
+<meta property="og:title" content="طلب شهادة الحضور">
+<meta property="og:description" content="اكتب اسمك كما تريده في الشهادة، ونرسلها إليك بعد الفعالية.">
+<meta property="og:image" content="https://abdellatiflasri70-wq.github.io/duyuf/251741894_250057553828155_2721787357874249730_n.jpg">
+<link rel="icon" href="251741894_250057553828155_2721787357874249730_n.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.3.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/aref-ruqaa@5.3.1/arabic-700.css">
+<style>
+  :root {
+    /* هوية الشبيبة، كما في صفحة اقتراح الضيوف */
+    --navy: #0b2a5b;
+    --blue: #1f6bff;
+    --yellow: #ffc500;
+    --bg: #eef3fb;
+    --paper: #ffffff;
+    --ink: #0e1b33;
+    --muted: #55627d;
+    --faint: #aab7cc;
+    --line: #cfdaea;
+    --danger: #c8102e;
+    --ok: #237a05;
+    --ui: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    --script: 'Aref Ruqaa', 'Cairo', serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--ui);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 18px 48px;
+    padding-top: max(20px, env(safe-area-inset-top));
+  }
+
+  /* الترويسة */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .brand img {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--paper);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .brand p { margin: 0; line-height: 1.35; }
+  .brand .org { font-weight: 700; color: var(--navy); font-size: 15px; }
+  .brand .local { color: var(--muted); font-size: 13px; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .layout > * { min-width: 0; }
+
+  /* معاينة الشهادة: العنصر البارز الوحيد في الصفحة */
+  .preview { margin: 0; }
+  .cert {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--navy);
+    border-radius: 3px;
+    padding: 30px 24px 26px;
+    text-align: center;
+    box-shadow:
+      inset 0 0 0 6px var(--paper),
+      inset 0 0 0 7px var(--navy),
+      inset 0 0 0 10px var(--paper),
+      inset 0 0 0 11px rgba(11, 42, 91, .35),
+      0 18px 40px -24px rgba(11, 42, 91, .55);
+    overflow: hidden;
+  }
+  .cert-title {
+    font-family: var(--script);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 30px;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .cert-given {
+    margin: 10px 0 2px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .cert-name {
+    font-family: var(--script);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 38px;
+    line-height: 1.55;
+    margin: 0 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 100%;
+    padding: 0 8px;
+    border-bottom: 1px dashed rgba(11, 42, 91, .3);
+  }
+  .cert-name.empty { color: var(--faint); }
+  .cert-role {
+    margin: 8px 0 0;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    min-height: 1.7em;
+  }
+  .cert-event {
+    margin: 12px auto 0;
+    max-width: 40ch;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .cert-event b { color: var(--ink); font-weight: 600; }
+  .cert-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 18px;
+    gap: 12px;
+  }
+  .cert-sign {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    min-width: 120px;
+  }
+  .cert-sign::before {
+    content: "";
+    display: block;
+    height: 1px;
+    background: rgba(11, 42, 91, .4);
+    margin-bottom: 4px;
+  }
+  .seal { width: 74px; height: 74px; flex: none; }
+  .seal svg { display: block; width: 100%; height: 100%; }
+  .seal.stamped { animation: stamp .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes stamp {
+    from { transform: scale(1.8) rotate(-25deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .preview figcaption {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* الاستمارة */
+  .intro h1 {
+    margin: 0 0 4px;
+    font-size: 26px;
+    line-height: 1.35;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .intro p { margin: 0 0 20px; color: var(--muted); max-width: 46ch; }
+
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .field .hint {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin: -2px 0 6px;
+  }
+  .field input {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 14px;
+    min-height: 50px;
+    transition: border-color .15s;
+  }
+  .field input[dir="ltr"] { text-align: right; }
+  .field input::placeholder { color: #9aa7bd; }
+  .field input:hover { border-color: #b4c3da; }
+  .field input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(31, 107, 255, .2);
+  }
+  .field input[aria-invalid="true"] { border-color: var(--danger); }
+  .field input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(200, 16, 46, .18); }
+  .err {
+    display: block;
+    color: var(--danger);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-top: 5px;
+  }
+  .err:empty { display: none; }
+
+  .submit {
+    width: 100%;
+    margin-top: 6px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--navy);
+    border: 0;
+    border-radius: 12px;
+    min-height: 54px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .submit:hover { background: #12397a; }
+  .submit:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .submit:disabled { opacity: .7; cursor: progress; }
+  .note {
+    margin: 12px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .alert {
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fdecef;
+    color: var(--danger);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .alert:empty { display: none; }
+
+  /* بعد الإرسال */
+  .done {
+    border-inline-start: 4px solid var(--yellow);
+    padding: 4px 18px 4px 0;
+  }
+  .done h2 { margin: 0 0 6px; font-size: 24px; color: var(--navy); }
+  .done p { margin: 0 0 16px; color: var(--muted); max-width: 46ch; }
+  .done p b { color: var(--ink); }
+  .again {
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+    background: transparent;
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    padding: 9px 18px;
+    cursor: pointer;
+  }
+  .again:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  @media (min-width: 900px) {
+    .page { padding: 36px 32px 64px; }
+    .brand { margin-bottom: 36px; }
+    .layout {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+    .preview { position: sticky; top: 32px; }
+    .cert { padding: 44px 44px 34px; }
+    .cert-title { font-size: 38px; }
+    .cert-name { font-size: 48px; }
+    .cert-event { font-size: 14px; }
+    .seal { width: 86px; height: 86px; }
+    .intro h1 { font-size: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="brand">
+    <img src="251741894_250057553828155_2721787357874249730_n.jpg" alt="" onerror="this.remove()">
+    <div>
+      <p class="org">شبيبة العدالة والتنمية</p>
+      <p class="local">محلية أورير</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <figure class="preview" aria-label="معاينة الشهادة">
+      <div class="cert">
+        <p class="cert-title">شهادة حضور</p>
+        <p class="cert-given">تُمنح هذه الشهادة لـ</p>
+        <p class="cert-name empty" id="pvName">اسمك الكامل</p>
+        <p class="cert-role" id="pvRole"></p>
+        <p class="cert-event" id="pvEvent">لحضور الفعالية التي تنظمها شبيبة العدالة والتنمية بأورير</p>
+        <div class="cert-foot">
+          <div class="cert-sign">عن اللجنة المنظمة</div>
+          <div class="seal" id="seal" aria-hidden="true"></div>
+        </div>
+      </div>
+      <figcaption>معاينة لطريقة كتابة اسمك فقط. الشهادة الرسمية تصلك بعد الفعالية.</figcaption>
+    </figure>
+
+    <section>
+      <div id="formView">
+        <div class="intro">
+          <h1>اطلب شهادة الحضور</h1>
+          <p>اكتب اسمك كما تريده في الشهادة، ونرسلها إليك بعد الفعالية.</p>
+        </div>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="name">الاسم الكامل</label>
+            <span class="hint" id="nameHint">الاسم الشخصي والعائلي كما سيُكتب في الشهادة</span>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="nameHint nameErr">
+            <span class="err" id="nameErr" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="role">الصفة</label>
+            <span class="hint" id="roleHint">مثلا: طالب، أستاذة، فاعل جمعوي، مستشارة جماعية</span>
+            <input id="role" name="role" type="text" autocomplete="organization-title" maxlength="120" required aria-describedby="roleHint roleErr">
+            <span class="err" id="roleErr" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">رقم الواتساب</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="0612345678" required aria-describedby="phoneErr">
+            <span class="err" id="phoneErr" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="address">العنوان</label>
+            <input id="address" name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="الحي والمدينة" required aria-describedby="addressErr">
+            <span class="err" id="addressErr" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="120" placeholder="name@example.com" required aria-describedby="emailErr">
+            <span class="err" id="emailErr" aria-live="polite"></span>
+          </div>
+
+          <button class="submit" id="submit" type="submit">أرسل الطلب</button>
+          <p class="alert" id="alert" role="alert"></p>
+          <p class="note">تُستعمل هذه المعلومات لإعداد شهادة الحضور وإرسالها إليك.</p>
+        </form>
+      </div>
+
+      <div class="done" id="doneView" hidden tabindex="-1">
+        <h2>تم إرسال الطلب</h2>
+        <p>سجّلنا طلبك باسم <b id="doneName"></b>. إذا أردت تصحيح شيء، عدّل المعلومات وأرسلها من جديد بالرقم نفسه.</p>
+        <button class="again" id="again" type="button">تعديل الطلب</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const CONFIG = {
+    API_URL: 'https://script.google.com/macros/s/AKfycby3n6TPFV4is7VPx7KSVdgjVg-iV0PwgtmBwSfB0Lt8_vhqZGJkw3XyfxdyAeGia_8c2w/exec'
+  };
+  const DRAFT_KEY = 'certificate-request';
+  const demo = /[?&]demo\b/.test(location.search);
+  const FIELDS = ['name', 'role', 'phone', 'address', 'email'];
+
+  const $ = id => document.getElementById(id);
+  const form = $('form');
+  const els = {};
+  FIELDS.forEach(f => { els[f] = $(f); });
+
+  /* ---------- ختم الشهادة ---------- */
+  (function drawSeal() {
+    const n = 28, cx = 50, cy = 50, R = 48, r = 43;
+    let d = '';
+    for (let i = 0; i < n * 2; i++) {
+      const a = Math.PI * i / n - Math.PI / 2;
+      const rad = i % 2 ? r : R;
+      d += (i ? 'L' : 'M') + (cx + rad * Math.cos(a)).toFixed(2) + ' ' + (cy + rad * Math.sin(a)).toFixed(2);
+    }
+    $('seal').innerHTML =
+      '<svg viewBox="0 0 100 100">' +
+      '<path d="' + d + 'Z" fill="#ffc500"/>' +
+      '<circle cx="50" cy="50" r="36" fill="none" stroke="#0b2a5b" stroke-width="1.4"/>' +
+      '<circle cx="50" cy="50" r="32" fill="none" stroke="#0b2a5b" stroke-width=".8" stroke-dasharray="2 2.4"/>' +
+      '<text x="50" y="47" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="12" fill="#0b2a5b">شبيبة</text>' +
+      '<text x="50" y="63" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="13" fill="#0b2a5b">أورير</text>' +
+      '</svg>';
+  })();
+
+  /* ---------- أرقام الهاتف (نفس منطق الخلفية) ---------- */
+  function normalizePhone(raw) {
+    if (raw === null || raw === undefined) return '';
+    const s = String(raw)
+      .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0))
+      .replace(/[^\d+]/g, '');
+    if (!s) return '';
+    const intl = s.charAt(0) === '+' || s.indexOf('00') === 0;
+    let d = s.replace(/\D/g, '');
+    if (s.indexOf('00') === 0) d = d.slice(2);
+    if (intl) {
+      if (d.indexOf('212') === 0) {
+        d = d.slice(3);
+        if (d.charAt(0) === '0') d = d.slice(1);
+        return '0' + d;
+      }
+      return '+' + d;
+    }
+    if (/^212[5-7]\d{8}$/.test(d)) return '0' + d.slice(3);
+    if (/^[5-7]\d{8}$/.test(d)) return '0' + d;
+    return d;
+  }
+  const isValidPhone = p => /^0[5-7]\d{8}$/.test(p) || /^\+[1-9]\d{7,14}$/.test(p);
+  const clean = v => String(v || '').replace(/\s+/g, ' ').trim();
+
+  /* ---------- التحقق ---------- */
+  const RULES = {
+    name: v => (v.length >= 5 && v.split(' ').length >= 2) ? '' : 'اكتب الاسم الشخصي والعائلي معا.',
+    role: v => v.length >= 2 ? '' : 'اكتب صفتك، مثلا: طالب.',
+    phone: v => isValidPhone(normalizePhone(v)) ? '' : 'اكتب رقم واتساب صحيحا، مثل 0612345678.',
+    address: v => v.length >= 3 ? '' : 'اكتب عنوانك، ولو الحي والمدينة فقط.',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'اكتب بريدا إلكترونيا صحيحا، مثل name@example.com.'
+  };
+  const SERVER_ERRORS = {
+    invalid_name: 'name', invalid_role: 'role', invalid_phone: 'phone',
+    invalid_address: 'address', invalid_email: 'email'
+  };
+
+  function setError(f, msg) {
+    $(f + 'Err').textContent = msg;
+    els[f].setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+  function check(f) {
+    const msg = RULES[f](clean(els[f].value));
+    setError(f, msg);
+    return !msg;
+  }
+
+  FIELDS.forEach(f => {
+    els[f].addEventListener('blur', () => { if (clean(els[f].value)) check(f); });
+    els[f].addEventListener('input', () => {
+      if (els[f].getAttribute('aria-invalid') === 'true') check(f);
+      if (f === 'name' || f === 'role') updatePreview();
+      saveDraft();
+    });
+  });
+
+  /* ---------- المعاينة ---------- */
+  const pvName = $('pvName'), pvRole = $('pvRole');
+  function fitName() {
+    pvName.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(pvName).fontSize);
+    while (pvName.scrollWidth > pvName.clientWidth && size > 15) {
+      size -= 1;
+      pvName.style.fontSize = size + 'px';
+    }
+  }
+  function updatePreview() {
+    const name = clean(els.name.value);
+    pvName.textContent = name || 'اسمك الكامل';
+    pvName.classList.toggle('empty', !name);
+    pvRole.textContent = clean(els.role.value);
+    fitName();
+  }
+  window.addEventListener('resize', fitName);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+
+  /* ---------- معلومات الفعالية (من ورقة الإعدادات) ---------- */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function showEvent(ev) {
+    if (!ev || !ev.event) return;
+    let html = 'لحضور ' + (ev.kind ? esc(ev.kind) + ' ' : '') + '<b>«' + esc(ev.event) + '»</b>';
+    const when = [ev.date ? 'يوم ' + esc(ev.date) : '', ev.place ? 'ب' + esc(ev.place) : ''].filter(Boolean).join(' ');
+    if (when) html += '<br>' + when;
+    $('pvEvent').innerHTML = html;
+  }
+  if (demo) {
+    showEvent({ event: 'أورير: قضايا الشباب ورهان المشاركة السياسية', kind: 'طاولة مستديرة لنقاش مفتوح في موضوع', date: 'السبت 26 دجنبر 2026', place: 'دار الشباب' });
+  } else {
+    fetch(CONFIG.API_URL + '?action=init')
+      .then(r => r.json())
+      .then(d => { if (d && d.ok) showEvent(d); })
+      .catch(() => {});
+  }
+
+  /* ---------- المسودة: تبقى المعلومات إن أُغلقت الصفحة ---------- */
+  function saveDraft() {
+    try {
+      const data = {};
+      FIELDS.forEach(f => { data[f] = els[f].value; });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+  function loadDraft() {
+    try {
+      const data = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+      FIELDS.forEach(f => { if (typeof data[f] === 'string') els[f].value = data[f]; });
+    } catch (e) {}
+  }
+
+  /* ---------- الإرسال ---------- */
+  const submitBtn = $('submit'), alertBox = $('alert');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  function setSending(on) {
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? 'جارٍ الإرسال…' : 'أرسل الطلب';
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    alertBox.textContent = '';
+    const bad = FIELDS.filter(f => !check(f));
+    if (bad.length) { els[bad[0]].focus(); return; }
+
+    const payload = {
+      form: 'certificate',
+      name: clean(els.name.value),
+      role: clean(els.role.value),
+      phone: normalizePhone(els.phone.value),
+      address: clean(els.address.value),
+      email: clean(els.email.value).toLowerCase()
+    };
+
+    setSending(true);
+    try {
+      let data;
+      if (demo) {
+        await sleep(700);
+        data = { ok: true };
+      } else {
+        const res = await fetch(CONFIG.API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        data = await res.json();
+      }
+      if (data && data.ok) {
+        showDone(payload.name);
+      } else if (data && SERVER_ERRORS[data.error]) {
+        const f = SERVER_ERRORS[data.error];
+        setError(f, RULES[f]('') || 'راجع هذه الخانة.');
+        els[f].focus();
+      } else if (data && data.error === 'busy') {
+        alertBox.textContent = 'الضغط كبير الآن. أعد المحاولة بعد لحظات.';
+      } else {
+        alertBox.textContent = 'لم يُقبل الطلب. أعد المحاولة، وإذا تكرر الخطأ فأخبر المنظمين.';
+      }
+    } catch (err) {
+      alertBox.textContent = 'تعذر الإرسال. تحقق من الاتصال ثم أعد المحاولة، ومعلوماتك ما زالت في الاستمارة.';
+    } finally {
+      setSending(false);
+    }
+  });
+
+  function showDone(name) {
+    $('doneName').textContent = name;
+    $('formView').hidden = true;
+    $('doneView').hidden = false;
+    $('doneView').focus();
+    const seal = $('seal');
+    seal.classList.remove('stamped');
+    void seal.offsetWidth;
+    seal.classList.add('stamped');
+  }
+
+  $('again').addEventListener('click', () => {
+    $('doneView').hidden = true;
+    $('formView').hidden = false;
+    els.name.focus();
+  });
+
+  loadDraft();
+  updatePreview();
+})();
+</script>
+</body>
+</html>
